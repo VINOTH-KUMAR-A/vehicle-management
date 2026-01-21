@@ -1,0 +1,54 @@
+{% extends 'driver/base.html' %}
+{% block content %}
+
+<div class="card p-4 shadow">
+<h3>Driver List</h3>
+
+<table class="table table-hover table-bordered text-center">
+<thead class="table-dark">
+<tr class="border text-center">
+<th>Image</th>
+<th>Name</th>
+<th>Age</th>
+<th>Vehicle</th>
+<th>Mobile</th>
+<!-- <th>Address</th> -->
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+{% for d in drivers %}
+<tr class="border text-center">
+<td>
+{% if d.driver_image %}
+    <img src="{{ d.driver_image.url|safe }}" 
+    width="60" 
+    height="60" 
+    class="rounded-circle border"
+    alt="driver image">
+{% else %} 
+    No Image 
+{% endif %}
+</td>
+<td>{{ d.driver_name }}</td>
+<td>{{ d.age }}</td>
+<td>{{ d.vehicle_number }}</td>
+<td>{{ d.mobile_number }}</td>
+<!-- <td>{{ d.address }}</td> -->
+<td>
+<a class="btn btn-info btn-sm" href="{% url 'driver_detail' d.id %}">View</a>
+<a class="btn btn-warning btn-sm" href="{% url 'driver_update' d.id %}">Update</a>
+
+<form method="post" action="{% url 'driver_delete' d.id %}" style="display:inline;">
+{% csrf_token %}
+<button class="btn btn-danger btn-sm">Delete</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'driver/base.html' %}
+{% block content %}
+
+<div class="add p-4 shadow animate_animated animate_zoomIn">
+<h3>Add Driver</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<h6>Driver Details</h6>
+<input class="form-control mb-2" name="driver_name" placeholder="Driver Name" required>
+<input class="form-control mb-2" type="number" name="age" placeholder="Age" required>
+<textarea class="form-control mb-2" name="address" placeholder="Address" required></textarea>
+<input class="form-control mb-2" name="mobile_number" placeholder="Mobile" required>
+
+<input class="form-control mb-2" name="vehicle_number" placeholder="Vehicle Number" required>
+
+<h6>Family Contact</h6>
+<input class="form-control mb-2" name="family_contact_name" placeholder="Name" required>
+<textarea class="form-control mb-2" name="family_contact_address" placeholder="Address" required></textarea>
+<input class="form-control mb-2" name="family_contact_number" placeholder="Mobile" required>
+
+<h6>Driver Image</h6>
+<input type="file" class="form-control mb-3" name="driver_image">
+
+<button class="btn btn-primary w-100">Save</button>
+</form>
+</div>
+
+{% endblock %}

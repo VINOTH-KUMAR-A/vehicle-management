@@ -1,0 +1,62 @@
+{% extends 'driver/base.html' %}
+{% block content %}
+
+<div class="content justify-content-center">
+    <div class="col-md-8">
+
+        <div class="info p-4 shadow animate_animated animate_fadeInUp">
+
+            <h3 class="text-center mb-4">Driver Full Details</h3>
+
+            <!-- Driver Image -->
+            <div class="text-center mb-3">
+                {% if driver.driver_image %}
+                    <img src="{{ driver.driver_image.url }}"
+                         class="rounded-circle shadow"
+                         width="150" height="150">
+                {% else %}
+                    <p>No Image Available</p>
+                {% endif %}
+            </div>
+
+            <hr>
+
+            <!-- Driver Info -->
+            <h5>👤 Driver Information</h5>
+            <p><strong>Name:</strong> {{ driver.driver_name }}</p>
+            <p><strong>Age:</strong> {{ driver.age }}</p>
+            <p><strong>Mobile:</strong> {{ driver.mobile_number }}</p>
+            <p><strong>Address:</strong> {{ driver.address }}</p>
+
+            <hr>
+
+            <!-- Vehicle Info -->
+            <h5>🚗 Vehicle Information</h5>
+            <p><strong>Vehicle Number:</strong> {{ driver.vehicle_number }}</p>
+
+            <hr>
+
+            <!-- Family Contact -->
+            <h5>📞 Family Contact</h5>
+            <p><strong>Name:</strong> {{ driver.family_contact_name }}</p>
+            <p><strong>Mobile:</strong> {{ driver.family_contact_number }}</p>
+            <p><strong>Address:</strong> {{ driver.family_contact_address }}</p>
+
+            <hr>
+
+            <div class="text-center">
+                <a href="{% url 'driver_list' %}" class="btn btn-secondary">
+                    Back 
+                </a>
+
+                <!-- <a href="{% url 'driver_update' driver.id %}" class="btn btn-warning">
+                    Edit
+                </a> -->
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
